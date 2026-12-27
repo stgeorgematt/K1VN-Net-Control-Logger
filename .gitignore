@@ -1,0 +1,15 @@
+# Gradle / build output
+.gradle/
+build/
+*.msi
+*.deb
+local.properties
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
