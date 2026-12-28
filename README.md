@@ -11,9 +11,9 @@ Western Mass Emergency Net - Berkshire Section script and logs check-ins, with v
 Go to this repository's **Releases** page and download `NetControlLogger-<version>-Windows-Installer.zip`.
 Unzip it, run the `.msi`, and see `INSTALL.txt` inside for first-use steps. Nothing else is needed.
 
-A new release is built automatically on GitHub whenever a version tag is pushed (for example
-`git tag v1.5.2 && git push origin v1.5.2`; keep the number the same as `version.txt`). You can also run the
-"Build Windows installer" workflow by hand from the Actions tab.
+To publish a new release: set the number in `version.txt`, push it, then open the **Actions** tab, choose
+"Build Windows installer" and press **Run workflow**. It builds the installer on GitHub and publishes it under
+Releases as `v<version>` (about 10 minutes). Pushing a tag such as `v1.5.2` does the same.
 
 ## Run on the PC
 Needs a JDK 17 or newer (Temurin is fine) and internet on the first build.

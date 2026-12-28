@@ -1,7 +1,7 @@
 name: Build Windows installer
 
-# Push a tag such as v1.5.1 to build the installer and publish it as a GitHub Release.
-# "Run workflow" (Actions tab) builds it without publishing; the zip is then under the run's Artifacts.
+# Actions tab > "Build Windows installer" > Run workflow builds the installer and publishes it as a GitHub
+# Release named after version.txt (for example v1.5.1). Pushing a tag such as v1.5.1 does the same.
 on:
   push:
     tags: ['v*']
@@ -44,6 +44,7 @@ jobs:
           Copy-Item composeApp/build/compose/binaries/main/msi/*.msi $dir/
           Copy-Item installer/INSTALL.txt $dir/
           Compress-Archive -Path $dir -DestinationPath "NetControlLogger-$v-Windows-Installer.zip"
+          "VERSION=$v" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
       - uses: actions/upload-artifact@v4
         with:
@@ -51,8 +52,9 @@ jobs:
           path: NetControlLogger-*-Windows-Installer.zip
 
       - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ env.VERSION }}
+          name: Net Control Logger ${{ env.VERSION }}
           files: NetControlLogger-*-Windows-Installer.zip
           generate_release_notes: true
