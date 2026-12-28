@@ -1,0 +1,58 @@
+name: Build Windows installer
+
+# Push a tag such as v1.5.1 to build the installer and publish it as a GitHub Release.
+# "Run workflow" (Actions tab) builds it without publishing; the zip is then under the run's Artifacts.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Make sure WiX is on the PATH
+        shell: pwsh
+        run: |
+          $wix = Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset v3*\bin" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $wix) {
+            choco install wixtoolset -y --no-progress
+            $wix = Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset v3*\bin" | Select-Object -First 1
+          }
+          $wix.FullName | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+      - name: Build the installer
+        shell: cmd
+        run: gradlew.bat :composeApp:packageMsi --no-daemon
+
+      - name: Zip the installer
+        shell: pwsh
+        run: |
+          $v = (Get-Content version.txt).Trim()
+          $dir = "NetControlLogger-$v"
+          New-Item -ItemType Directory $dir | Out-Null
+          Copy-Item composeApp/build/compose/binaries/main/msi/*.msi $dir/
+          Copy-Item installer/INSTALL.txt $dir/
+          Compress-Archive -Path $dir -DestinationPath "NetControlLogger-$v-Windows-Installer.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: NetControlLogger-*-Windows-Installer.zip
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: NetControlLogger-*-Windows-Installer.zip
+          generate_release_notes: true

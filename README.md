@@ -7,6 +7,14 @@ Western Mass Emergency Net - Berkshire Section script and logs check-ins, with v
 - `composeApp/src/desktopMain` - Windows/Linux: Vosk offline speech, audio input picker, CSV to a folder
 - `composeApp/src/androidMain` - Android: the phone's speech recognizer, mic permission, share sheet
 
+## Download the Windows installer
+Go to this repository's **Releases** page and download `NetControlLogger-<version>-Windows-Installer.zip`.
+Unzip it, run the `.msi`, and see `INSTALL.txt` inside for first-use steps. Nothing else is needed.
+
+A new release is built automatically on GitHub whenever a version tag is pushed (for example
+`git tag v1.5.2 && git push origin v1.5.2`; keep the number the same as `version.txt`). You can also run the
+"Build Windows installer" workflow by hand from the Actions tab.
+
 ## Run on the PC
 Needs a JDK 17 or newer (Temurin is fine) and internet on the first build.
 

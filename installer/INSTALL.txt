@@ -1,0 +1,31 @@
+Net Control Logger - Windows installer
+======================================
+
+Install
+  1. Double-click the NetControlLogger .msi file and follow the prompts.
+     It installs for your user only (no administrator password needed),
+     adds a Start menu entry and a desktop shortcut, and includes everything
+     it needs (Java and the offline speech model). Nothing else to download.
+  2. Windows may show a blue "Windows protected your PC" (SmartScreen) screen
+     because the installer isn't digitally signed. Choose "More info", then
+     "Run anyway".
+
+First use
+  - Open "Net Control Logger" from the Start menu or desktop.
+  - Settings > pick the audio input (your microphone, or the sound-card input
+    that carries the radio's receive audio) > Save.
+  - Start a new net: choose the script, enter your call sign, name and QTH,
+    then pick the net (2m 9:00, 6m 9:30, 440 9:45 or 220 10:00).
+  - The first time the microphone is used, Windows must allow desktop apps to
+    use it: Settings > Privacy & security > Microphone > "Let desktop apps
+    access your microphone".
+
+Where things are kept
+  C:\Users\<your name>\NetControlLogger
+     data     saved nets, settings, net_script.json (the script, editable)
+     exports  PDF and CSV net logs
+     listen.log  what the microphone listening heard (useful if voice fails)
+
+Update or remove
+  - Run a newer installer to upgrade; your nets and settings are kept.
+  - Remove it in Settings > Apps > Installed apps > NetControlLogger.
